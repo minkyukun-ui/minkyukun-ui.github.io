@@ -823,6 +823,13 @@ const EXISTING_DIFF = {
   });
 })();
 
+/* 문제마다 고유 번호를 붙이고, 이번 접속에서 이미 나온 문제를 기억한다.
+   한 번 나온 문제는 고른 범위의 문제를 다 돌기 전에는 다시 나오지 않게 하기 위함이다. */
+BANK.forEach((q, i) => { q.id = i; });
+const lastSeenSeq = new Map(); // 문제 id -> 마지막으로 나온 순서
+let seenSeq = 0;
+function markSeen(q) { lastSeenSeq.set(q.id, ++seenSeq); }
+
 const DIFF_LABEL = { 1:"기본", 2:"응용", 3:"고난도" };
 const DIFF_BASE = { 1:100, 2:130, 3:180 };
 /* 난이도 믹스: [기본, 응용, 고난도] 출제 가중치 */
@@ -978,14 +985,20 @@ function syncSummary() {
   }
   $("startBtn").disabled = false;
   const gichul = BANK.filter(q => selected.has(q.c) && q.src === "기출 변형").length;
-  $("selSummary").textContent = selected.size + "개 범위 · " + n + "문제 풀";
-  $("selDetail").textContent = mode.label + " · " + MIXES[mixKey].label + " · 기출 변형 " + gichul + "문제 포함, 매번 순서와 보기가 섞여 나와요.";
+  const unseen = BANK.filter(q => selected.has(q.c) && !lastSeenSeq.has(q.id)).length;
+  const willRepeat = mode.count && mode.count > n;
+  $("selSummary").textContent = selected.size + "개 범위 · " + n + "문제 풀" + (willRepeat ? " (후반 복습 포함)" : "");
+  $("selDetail").textContent = mode.label + " · " + MIXES[mixKey].label + " · 기출 변형 " + gichul + "문제 포함. " +
+    (unseen > 0
+      ? "아직 안 나온 문제가 " + unseen + "개 있어요. 나온 문제는 범위를 다 돌기 전엔 다시 나오지 않아요."
+      : "이 범위는 전부 한 번씩 풀었어요. 오래전에 푼 문제부터 복습으로 나와요.") +
+    (willRepeat ? " 단, 풀이 " + n + "문제뿐이라 " + mode.count + "문제 모드 후반에는 복습으로 다시 나와요." : "");
 }
 
 /* ================= 게임 진행 ================= */
 /* 난이도 가중치대로 기본·응용·고난도를 섞고, 같은 난이도 안에서는
    기출 변형과 개념 문제를 번갈아 배치해 한쪽으로 몰리지 않게 한다. */
-function buildQueue(pool) {
+function buildMixedQueue(pool) {
   const weights = MIXES[mixKey].weights;
   const buckets = [1, 2, 3].map(d => {
     const inDiff = pool.filter(q => q.d === d);
@@ -1023,8 +1036,27 @@ function buildQueue(pool) {
   return queue;
 }
 
+/* 같은 문제가 반복되지 않게 출제 순서를 만든다.
+   1) 아직 안 나온 문제를 먼저 전부 배치한다 (범위를 다 돌기 전엔 반복 없음).
+   2) 이미 나온 문제는 오래전에 본 것부터, 블록 단위로 섞어 뒤에 배치한다.
+      방금 본 문제는 맨 뒤쪽이라 다시 만나려면 한참 걸리고,
+      범위를 전부 푼 뒤 다시 시작해도 이전 판과 같은 순서로 나오지 않는다. */
+function buildQueue(pool) {
+  const unseen = pool.filter(q => !lastSeenSeq.has(q.id));
+  const seen = pool.filter(q => lastSeenSeq.has(q.id))
+    .sort((a, b) => lastSeenSeq.get(a.id) - lastSeenSeq.get(b.id));
+  const queue = buildMixedQueue(unseen);
+  const blockSize = Math.max(5, Math.ceil(seen.length / 3));
+  for (let i = 0; i < seen.length; i += blockSize) {
+    queue.push(...buildMixedQueue(seen.slice(i, i + blockSize)));
+  }
+  return queue;
+}
+
 function startGame(customPool, customMode) {
-  const pool = customPool && customPool.length ? customPool : BANK.filter(q => selected.has(q.c));
+  const rawPool = customPool && customPool.length ? customPool : BANK.filter(q => selected.has(q.c));
+  // 같은 문제가 풀에 두 번 들어가는 일이 없게 중복을 제거한다 (오답 복습 포함)
+  const pool = [...new Map(rawPool.map(q => [q.id, q])).values()];
   if (!pool.length) return;
   game = {
     pool,
@@ -1089,14 +1121,16 @@ function nextQuestion() {
   if (game.mode.count && game.answered >= game.mode.count) { finishGame(); return; }
   if (game.timeUpPending) { finishGame(); return; }
   if (!game.queue.length) {
-    // 풀을 다 돌았으면 난이도 믹스로 다시 섞되, 직전 문제와 같은 게 바로 나오지 않게 조정
+    // 풀을 다 돌았을 때만 다시 채운다. 오래전에 본 문제부터 나오므로
+    // 방금 본 문제가 곧바로 반복되지 않는다 (풀이 모자란 경우의 복습 구간).
     game.queue = buildQueue(game.pool);
     const last = game.records[game.records.length - 1];
     if (last && game.queue.length > 1 && game.queue[0] === last.q) {
-      [game.queue[0], game.queue[1]] = [game.queue[1], game.queue[0]];
+      game.queue.push(game.queue.shift());
     }
   }
   game.current = game.queue.shift();
+  markSeen(game.current);
   game.locked = false;
   game.questionStartedAt = performance.now();
 
@@ -1287,8 +1321,8 @@ function finishGame() {
     dbd.appendChild(row);
   });
 
-  // 틀린 문제 복습
-  const wrongs = game.records.filter(r => !r.ok);
+  // 틀린 문제 복습 (같은 문제는 한 번만 보여준다)
+  const wrongs = [...new Map(game.records.filter(r => !r.ok).map(r => [r.q.id, r])).values()];
   const review = $("reviewBox");
   review.innerHTML = "";
   if (!wrongs.length && game.answered > 0) {
@@ -1317,6 +1351,11 @@ function finishGame() {
   $("copyNote").hidden = true;
   // 보상형 광고 자리: 틀린 문제가 있을 때만 오답 복습 버튼을 연다
   $("wrongRetryBtn").hidden = wrongs.length === 0;
+  // 다시 도전하면 안 나온 문제부터 나온다는 걸 버튼에 알려준다
+  const unseenLeft = BANK.filter(q => selected.has(q.c) && !lastSeenSeq.has(q.id)).length;
+  $("retryBtn").textContent = unseenLeft > 0
+    ? "안 나온 문제로 다시 도전 (" + unseenLeft + "문제 남음)"
+    : "같은 범위 다시 도전 (오래된 문제부터 복습)";
 }
 
 function backToSetup() {
@@ -1324,6 +1363,7 @@ function backToSetup() {
   $("quizView").hidden = true;
   $("resultView").hidden = true;
   $("setupView").hidden = false;
+  syncSummary(); // 남은 안 나온 문제 수를 최신으로 보여준다
   window.scrollTo({ top: 0 });
 }
 
@@ -1338,7 +1378,7 @@ $("retryBtn").addEventListener("click", () => {
 $("wrongRetryBtn").addEventListener("click", () => {
   // 보상형 광고 자리: 광고를 본 뒤 틀린 문제만 다시 푼다
   if (!game) return;
-  const wrongQs = game.records.filter(r => !r.ok).map(r => r.q);
+  const wrongQs = [...new Map(game.records.filter(r => !r.ok).map(r => [r.q.id, r.q])).values()];
   if (!wrongQs.length) return;
   showAdPreview("rewarded", () => {
     startGame(wrongQs, { label: "오답 복습", totalTime: null, perQuestion: 20, count: wrongQs.length });

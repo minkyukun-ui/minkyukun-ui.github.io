@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minkyukun-ui.github.io/sitemap.xml
