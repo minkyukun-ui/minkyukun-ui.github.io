@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>사이트 소개 — 탐구 스피드런</title>
+<meta name="description" content="탐구 스피드런은 수능 과학탐구·사회탐구·제2외국어/한문을 60초 스피드 퀴즈로 복습하는 무료 웹 퀴즈입니다. 문제를 만드는 방법과 무료로 운영하는 이유를 소개합니다." />
+<link rel="canonical" href="https://minkyukun-ui.github.io/about.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="탐구 스피드런" />
+<meta property="og:title" content="사이트 소개 — 탐구 스피드런" />
+<meta property="og:description" content="수능 탐구 복습용 무료 스피드 퀴즈. 문제를 만드는 방법과 무료로 운영하는 이유를 소개합니다." />
+<meta property="og:url" content="https://minkyukun-ui.github.io/about.html" />
+<meta property="og:image" content="https://minkyukun-ui.github.io/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<style>
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --panel2:#eef1f5; --ink:#14202e; --muted:#5b6b7c;
+  --line:#d7dee6; --line-strong:#14202e;
+  --sci:#0e8a6d; --soc:#c26a12; --lang:#6d4fc2; --red:#d92d20;
+  --shadow:0 10px 28px rgba(20,32,46,.08); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d131b; --panel:#16202d; --panel2:#1d2a3a; --ink:#edf3f9; --muted:#9db0c3;
+    --line:#2b3b4f; --line-strong:#edf3f9;
+    --sci:#3ec9a7; --soc:#f0a24a; --lang:#b79df5; --red:#ff7a6e;
+    --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+  line-height:1.65; word-break:keep-all;
+  background-image:radial-gradient(var(--line) 1px, transparent 1.1px);
+  background-size:22px 22px;
+}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 48px}
+a{color:var(--sci)}
+.site-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.site-head a.brand{color:var(--ink);text-decoration:none;font-size:22px;font-weight:850;letter-spacing:-.02em}
+.site-head a.brand span{color:var(--red)}
+.site-head nav{display:flex;flex-wrap:wrap;gap:8px}
+.site-head nav a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px 28px}
+article h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,34px);line-height:1.2;letter-spacing:-.02em}
+article .lead{color:var(--muted);margin:0 0 20px}
+article h2{margin:32px 0 10px;font-size:22px;letter-spacing:-.02em}
+article p{margin:0 0 12px}
+article ul{margin:0 0 12px;padding-left:20px}
+article li{margin-bottom:6px}
+.cta{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel2);text-align:center}
+.cta a{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:800}
+footer{max-width:860px;margin:24px auto 0;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="/">탐구 <span>스피드런</span></a>
+    <nav aria-label="사이트 안내">
+      <a href="/guide.html">탐구 공부법 가이드</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="/about.html">사이트 소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <article>
+    <h1>사이트 소개</h1>
+    <p class="lead">탐구 스피드런은 수능 탐구 과목을 짧은 시간에 복습할 수 있도록 만든 무료 웹 퀴즈입니다.</p>
+
+    <h2>이 사이트는 무엇인가요</h2>
+    <p>과학탐구 4개 과목, 사회탐구 9개 과목, 제2외국어/한문 9개 과목, 총 22개 시험범위 220문제를 60초 스피드 퀴즈로 푸는 사이트입니다. 시험범위를 골라 10문제씩 풀 수 있고, 60초 스피드 모드, 10문제 모드, 20문제 모드를 고를 수 있습니다. 난이도는 기본·응용·고난도를 섞는 골고루 믹스, 기본부터, 실전 도전 중에서 고릅니다. 틀린 문제는 해설과 함께 확인하고, 오답만 골라 다시 풀 수 있습니다.</p>
+
+    <h2>만든 이유</h2>
+    <p>탐구 과목은 문제집만 풀기에는 지루하고, 자투리 시간에 복습할 방법이 마땅치 않았습니다. 버스나 쉬는 시간에 1분, 10분씩 풀 수 있는 가벼운 복습 도구가 있으면 좋겠다고 생각해 만들었습니다. 수험생이 부담 없이 쓸 수 있도록 회원가입 없이 전부 무료로 열었습니다.</p>
+
+    <h2>문제는 어떻게 만드나요</h2>
+    <p>문제는 교과서 개념을 바탕으로 직접 만듭니다. 그중 88개는 수능·모의평가 기출에 자주 나오는 유형과 개념을 변형한 기출 변형 문제입니다. 실제 기출 원문은 저작권이 있어 그대로 쓸 수 없기 때문에, 유형과 개념은 살리고 숫자·상황·보기를 바꿔 새로 만들었습니다. 문제마다 해설을 달아, 틀린 이유를 바로 확인할 수 있게 했습니다.</p>
+
+    <h2>왜 무료인가요</h2>
+    <p>수험생이 돈 걱정 없이 쓸 수 있게 하려고 무료로 열었습니다. 대신 광고 수익으로 사이트를 운영합니다. 광고는 결과 화면과 설정 화면의 배너, 3회마다 나오는 전면 광고, 오답 복습에 쓰는 보상형 광고로 나뉩니다. 광고를 눌러 주시면 사이트 유지에 큰 도움이 됩니다.</p>
+
+    <h2>문의</h2>
+    <p>문제 오류 제보나 건의 사항은 개인정보처리방침 페이지에 안내된 방법으로 문의해 주세요. 확인 후 고치겠습니다.</p>
+
+    <div class="cta">
+      <p><b>소개는 여기까지.</b><br />지금 바로 풀어보세요.</p>
+      <a href="/">탐구 스피드런에서 풀어보기 →</a>
+    </div>
+  </article>
+
+  <footer>
+    <p><a href="/guide.html">탐구 공부법 가이드</a> · <a href="/faq.html">자주 묻는 질문</a> · <a href="/about.html">사이트 소개</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p>탐구 스피드런은 수능 탐구 복습을 돕는 무료 웹 퀴즈입니다. 광고 수익으로 운영됩니다. © 2026 탐구 스피드런</p>
+  </footer>
+</div>
+</body>
+</html>

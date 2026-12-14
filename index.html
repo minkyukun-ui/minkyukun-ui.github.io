@@ -296,6 +296,27 @@
     .timer-fill{transition:none}
   }
 </style>
+<style>
+/* ---------- 본문 콘텐츠 (사이트 소개·이용 안내) ---------- */
+.content-nav{max-width:1120px;margin:0 auto;padding:0 20px 8px;display:flex;flex-wrap:wrap;gap:8px}
+.content-nav a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.content{max-width:1120px;margin:24px auto;padding:28px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.content h2{margin:0 0 12px;font-size:24px;letter-spacing:-.02em}
+.content h3{margin:22px 0 8px;font-size:18px}
+.content p{margin:0 0 12px;color:var(--ink)}
+.content .lead{color:var(--muted)}
+.content ul{margin:0 0 12px;padding-left:20px}
+.content li{margin-bottom:6px}
+.content .scope-group{margin:16px 0}
+.content .scope-group h3{margin:0 0 6px}
+.content .steps{list-style:none;padding:0;margin:0}
+.content .steps li{margin-bottom:10px}
+.content details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel2)}
+.content summary{cursor:pointer;font-weight:700}
+.content summary + p{margin-top:8px}
+.content-footer{max-width:1120px;margin:24px auto 0;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+.content-footer a{color:var(--muted)}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -525,6 +546,109 @@
   </section>
 
 </main>
+
+<!-- ======== 본문 콘텐츠 (사이트 소개·이용 안내) ======== -->
+<nav class="content-nav" aria-label="사이트 안내">
+  <a href="/guide.html">탐구 공부법 가이드</a>
+  <a href="/faq.html">자주 묻는 질문</a>
+  <a href="/about.html">사이트 소개</a>
+  <a href="/privacy.html">개인정보처리방침</a>
+</nav>
+
+<section class="content" id="about">
+  <h2>탐구 스피드런이란</h2>
+  <p class="lead">탐구 스피드런은 수능 과학탐구·사회탐구·제2외국어/한문을 60초 스피드 퀴즈로 복습하는 무료 웹 퀴즈입니다.</p>
+  <p>시험범위를 골라 10문제씩 풀 수 있어요. 총 22개 시험범위, 220문제가 들어 있습니다. 60초 스피드 모드, 10문제 모드, 20문제 모드를 고를 수 있고, 난이도는 기본·응용·고난도를 섞는 골고루 믹스, 기본부터, 실전 도전 중에서 고릅니다.</p>
+  <p>문제 중 88개는 수능·모의평가 기출의 빈출 유형과 개념을 변형해 새로 만든 기출 변형 문제입니다. 실제 기출 원문은 그대로 쓸 수 없어서, 유형과 개념은 살리고 숫자·상황·보기를 바꿔 직접 만들었습니다. 틀린 문제는 해설과 함께 바로 확인하고, 결과 화면에서 오답만 골라 다시 풀 수 있습니다.</p>
+  <p>회원가입은 필요 없고, 전부 무료입니다. 광고 수익으로 운영됩니다.</p>
+</section>
+
+<section class="content" id="subjects">
+  <h2>다루는 시험범위</h2>
+  <p class="lead">22개 시험범위마다 10문제씩, 총 220문제입니다. 여러 범위를 함께 골라 풀 수도 있습니다.</p>
+  <div class="scope-group">
+    <h3>과학탐구</h3>
+    <ul>
+      <li><b>물리학Ⅰ</b> — 역학, 에너지, 파동, 전기와 자기</li>
+      <li><b>화학Ⅰ</b> — 물질의 구조, 화학 반응, 산과 염기, 중화 반응</li>
+      <li><b>생명과학Ⅰ</b> — 세포, 유전, 항상성과 몸의 조절, 생태계</li>
+      <li><b>지구과학Ⅰ</b> — 지권의 변화, 대기와 해양, 우주</li>
+    </ul>
+  </div>
+  <div class="scope-group">
+    <h3>사회탐구</h3>
+    <ul>
+      <li><b>생활과 윤리</b> — 삶의 문제와 윤리적 판단</li>
+      <li><b>윤리와 사상</b> — 동·서양 윤리 사상과 현대 윤리</li>
+      <li><b>한국지리</b> — 우리나라의 지형, 기후, 산업과 지역</li>
+      <li><b>세계지리</b> — 세계의 자연환경과 인문환경</li>
+      <li><b>동아시아사</b> — 동아시아의 역사와 교류</li>
+      <li><b>세계사</b> — 세계사의 흐름과 주요 사건</li>
+      <li><b>경제</b> — 시장, 금융, 국제 경제</li>
+      <li><b>정치와 법</b> — 민주 정치, 헌법과 법</li>
+      <li><b>사회·문화</b> — 사회 구조와 문화의 이해</li>
+    </ul>
+  </div>
+  <div class="scope-group">
+    <h3>제2외국어 / 한문</h3>
+    <ul>
+      <li><b>독일어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>프랑스어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>스페인어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>중국어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>일본어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>러시아어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>아랍어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>베트남어Ⅰ</b> — 기초 어휘, 문법, 짧은 독해</li>
+      <li><b>한문Ⅰ</b> — 한자 어휘, 한문 독해, 고사성어</li>
+    </ul>
+  </div>
+</section>
+
+<section class="content" id="howto">
+  <h2>이용 방법</h2>
+  <ol class="steps">
+    <li><b>1.</b> 풀고 싶은 시험범위를 고릅니다. 여러 개를 함께 골라도 됩니다.</li>
+    <li><b>2.</b> 모드를 고릅니다. 60초 스피드는 1분 안에 최대한 많이 맞히는 모드, 10문제·20문제 모드는 문제당 20초씩 푸는 모드입니다.</li>
+    <li><b>3.</b> 난이도 믹스를 고릅니다. 기본부터 차근차근 풀 수도 있고, 기본·응용·고난도를 섞은 실전 도전으로 풀 수도 있습니다.</li>
+    <li><b>4.</b> 결과를 확인합니다. 과목별 정답률과 틀린 문제를 해설과 함께 볼 수 있고, 오답만 골라 다시 풀 수 있습니다.</li>
+  </ol>
+  <p>하루 10분, 자투리 시간에 한 범위씩 도는 방식이 잘 맞습니다. 약한 범위는 며칠 간격으로 다시 풀어 보세요. 같은 범위를 한 번에 다 돌기 전에는 같은 문제가 다시 나오지 않습니다.</p>
+</section>
+
+<section class="content" id="faq">
+  <h2>자주 묻는 질문</h2>
+  <details>
+    <summary>무료인가요?</summary>
+    <p>네, 전부 무료입니다. 회원가입도 필요 없습니다. 광고 수익으로 운영됩니다.</p>
+  </details>
+  <details>
+    <summary>실제 수능 기출문제인가요?</summary>
+    <p>아닙니다. 실제 기출 원문은 저작권이 있어 그대로 쓸 수 없습니다. 대신 기출에 자주 나오는 유형과 개념을 변형해 새로 만든 문제 88개를 포함했습니다. 나머지 문제도 교과서 개념을 바탕으로 직접 만들었습니다.</p>
+  </details>
+  <details>
+    <summary>모바일에서도 쓸 수 있나요?</summary>
+    <p>네. 휴대폰 브라우저에서 바로 쓸 수 있고, 홈 화면에 추가하면 앱처럼 쓸 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>틀린 문제는 어떻게 복습하나요?</summary>
+    <p>결과 화면에서 틀린 문제를 해설과 함께 다시 볼 수 있습니다. 오답만 골라 다시 푸는 기능도 있습니다.</p>
+  </details>
+  <details>
+    <summary>문제는 총 몇 개인가요?</summary>
+    <p>22개 시험범위, 총 220문제입니다. 한 번에 고른 범위를 다 돌기 전에는 같은 문제가 다시 나오지 않습니다. 페이지를 새로고침하면 출제 기록이 초기화됩니다.</p>
+  </details>
+  <details>
+    <summary>문의는 어디로 하나요?</summary>
+    <p>개인정보처리방침 페이지에 안내된 방법으로 문의해 주세요.</p>
+  </details>
+</section>
+
+<footer class="content-footer">
+  <p><a href="/guide.html">탐구 공부법 가이드</a> · <a href="/faq.html">자주 묻는 질문</a> · <a href="/about.html">사이트 소개</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+  <p>탐구 스피드런은 수능 탐구 복습을 돕는 무료 웹 퀴즈입니다. 광고 수익으로 운영됩니다. © 2026 탐구 스피드런</p>
+</footer>
+
 
 <!-- 전면·보상형 광고 자리 (AdMob 연결 전 미리보기) -->
 <div class="ad-overlay" id="adOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="adOverlayTitle">
